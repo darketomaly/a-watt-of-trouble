@@ -1,9 +1,10 @@
+---
+import HeaderSocialLinks from "./HeaderSocialLinks.astro";
+---
+
 <header class="header" id="header">
     <a class="brand" href="/" aria-label="A Watt of Trouble home">
       <img class="project-logo" src="/without%20text%20ver.png" alt="A Watt of Trouble" />
     </a>
-    <nav class="nav" id="nav" aria-label="Main navigation">
-      <a href="#about">The game</a><a href="#gallery">Gallery</a><a href="#follow">Connect</a>
-    </nav>
-    <div class="header-actions"><button class="button small" type="button">Play Now</button><button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="nav"><span></span><span></span></button></div>
-  </header>
+    <HeaderSocialLinks />
+</header>
