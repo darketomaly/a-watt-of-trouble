@@ -9,17 +9,42 @@ const gameBackButton = document.querySelector("[data-game-back]");
 const header = document.querySelector(".header");
 let hasLoadedGameFrame = false;
 const gameIframeSource = "about:blank";
+const gameLoadingDurationMs = 5000;
 const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const gameTransitionMs = prefersReducedMotion ? 0 : 240;
 let isGameActive = false;
 let isGameTransitioning = false;
 let gameTransitionTimerId = null;
+let gameLoadingTimerId = null;
 
 const clearGameTransitionTimer = () => {
   if (gameTransitionTimerId !== null) {
     window.clearTimeout(gameTransitionTimerId);
     gameTransitionTimerId = null;
   }
+};
+
+const clearGameLoadingTimer = () => {
+  if (gameLoadingTimerId !== null) {
+    window.clearTimeout(gameLoadingTimerId);
+    gameLoadingTimerId = null;
+  }
+};
+
+const startGameLoadingScreen = () => {
+  if (!gameShell) {
+    return;
+  }
+  clearGameLoadingTimer();
+  gameShell.classList.remove("is-loading");
+  void gameShell.offsetWidth;
+  gameShell.classList.add("is-loading");
+  gameShell.setAttribute("aria-busy", "true");
+  gameLoadingTimerId = window.setTimeout(() => {
+    gameShell.classList.remove("is-loading");
+    gameShell.setAttribute("aria-busy", "false");
+    gameLoadingTimerId = null;
+  }, gameLoadingDurationMs);
 };
 
 if (menuToggle && nav) {
@@ -71,6 +96,7 @@ const showGame = () => {
 
   body.classList.add("game-transitioning");
   siteContent.removeAttribute("hidden");
+  startGameLoadingScreen();
   gameShell.removeAttribute("hidden");
   gameShell.setAttribute("aria-hidden", "false");
   if (gameBackButton) {
@@ -101,6 +127,9 @@ const hideGame = () => {
 
   isGameTransitioning = true;
   clearGameTransitionTimer();
+  clearGameLoadingTimer();
+  gameShell.classList.remove("is-loading");
+  gameShell.setAttribute("aria-busy", "false");
   body.classList.add("game-transitioning");
   siteContent.removeAttribute("hidden");
   body.classList.remove("game-active");
