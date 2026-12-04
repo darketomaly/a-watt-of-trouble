@@ -18,7 +18,7 @@
 | Injected content app (`watt-night-gallery`) | Renders about/world/gallery/connect/closing/footer and platform links inside shadow DOM | Inline script in `src/pages/index.astro` that creates `watt-night-gallery` | Shadow-DOM `<style>` string embedded in that same inline script |
 | Gallery + lightbox behavior | Slide state, thumbnail selection, lightbox open/close, keyboard navigation | Inline script in `src/pages/index.astro` | Uses shadow-DOM styles embedded in same script |
 | Home UI behavior scripts | Mobile nav open/close, active nav sync, header scrolled state | Final inline `<script>` in `src/pages/index.astro` | N/A |
-| Play route (`/play/`) | Full-screen game iframe host (`/Game/index.html`) | `src/pages/play.astro` | Inline `<style>` in `src/pages/play.astro` |
+| Play route (`/play/`) | Full-screen game iframe host (`/Game/index.html`) | `src/pages/play.astro` | `src/styles/play.css` (imported by `src/pages/play.astro`) |
 
 ## Development
 
