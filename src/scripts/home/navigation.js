@@ -7,6 +7,7 @@ const gameFrame = document.querySelector("[data-game-frame]");
 const playNowButtons = document.querySelectorAll("[data-play-now]");
 const gameBackButton = document.querySelector("[data-game-back]");
 const header = document.querySelector(".header");
+const root = document.documentElement;
 let hasLoadedGameFrame = false;
 const gameIframeSource = "about:blank";
 const gameLoadingDurationMs = 5000;
@@ -29,6 +30,13 @@ const clearGameLoadingTimer = () => {
     window.clearTimeout(gameLoadingTimerId);
     gameLoadingTimerId = null;
   }
+};
+
+const syncHeaderOffset = () => {
+  if (!header) {
+    return;
+  }
+  root.style.setProperty("--header-offset", `${header.offsetHeight}px`);
 };
 
 const startGameLoadingScreen = () => {
@@ -166,4 +174,6 @@ if (siteContent) {
   siteContent.addEventListener("scroll", updateHeaderScrolledState, { passive: true });
 }
 window.addEventListener("scroll", updateHeaderScrolledState, { passive: true });
+window.addEventListener("resize", syncHeaderOffset, { passive: true });
+syncHeaderOffset();
 updateHeaderScrolledState();

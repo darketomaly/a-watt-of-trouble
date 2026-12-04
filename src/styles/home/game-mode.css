@@ -1,3 +1,7 @@
+:root {
+  --header-offset: 84px;
+}
+
 body {
   overflow: hidden;
 }
@@ -18,7 +22,7 @@ body.game-transitioning .header-back {
 
 [data-site-content] {
   position: fixed;
-  inset: 84px 0 0;
+  inset: var(--header-offset) 0 0;
   overflow-x: hidden;
   overflow-y: auto;
   scrollbar-gutter: stable;
@@ -41,7 +45,7 @@ body.game-active [data-site-content] {
 
 .game-shell {
   position: fixed;
-  inset: 84px 0 0;
+  inset: var(--header-offset) 0 0;
   z-index: 20;
   background: #000;
   overflow: hidden;
@@ -173,12 +177,8 @@ body.game-active .game-shell {
 }
 
 @media (max-width: 760px) {
-  [data-site-content] {
-    inset: 70px 0 0;
-  }
-
-  .game-shell {
-    inset: 70px 0 0;
+  :root {
+    --header-offset: 70px;
   }
 
   .game-loader-label {
