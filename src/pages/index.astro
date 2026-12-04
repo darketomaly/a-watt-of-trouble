@@ -13,6 +13,8 @@ import HeroSection from "../components/home/HeroSection.astro";
 import AboutGallerySection from "../components/home/AboutGallerySection.astro";
 import ConnectSection from "../components/home/ConnectSection.astro";
 import ClosingSection from "../components/home/ClosingSection.astro";
+
+const faviconVersion = "20261204";
 ---
 
 <html lang="en">
@@ -22,7 +24,7 @@ import ClosingSection from "../components/home/ClosingSection.astro";
   <meta name="theme-color" content="#080e20">
   <meta name="description" content="A Watt of Trouble. Small sparks, big trouble. Discover a game world inspired by the neon nights of Hong Kong.">
   <title>A Watt of Trouble — Small sparks. Big trouble.</title>
-  <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTUiIGZpbGw9IiMwODBlMjAiLz48cGF0aCBkPSJNMzcgOCAxNCAzNmgxOGwtNSAyMCAyNC0zMkgzNGwzLTE2WiIgZmlsbD0iIzczZTNlNyIvPjwvc3ZnPgo=" type="image/svg+xml">
+  <link rel="icon" href={`/favicon.ico?v=${faviconVersion}`} type="image/x-icon">
   <link rel="preload" href="/images/hero/harbour.webp" as="image">
   
   
