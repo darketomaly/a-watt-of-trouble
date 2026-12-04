@@ -135,11 +135,17 @@ body.game-active .game-shell {
 .game-shell.is-loading .game-loader {
   opacity: 1;
   visibility: visible;
+  pointer-events: auto;
   transition: opacity 320ms ease, visibility 0s linear 0s;
+}
+
+.game-shell.is-loading .game-frame {
+  pointer-events: none;
 }
 
 .game-shell:not(.is-loading) .game-frame {
   opacity: 1;
+  pointer-events: auto;
 }
 
 .game-shell.is-loading .game-loader-progress-fill {
