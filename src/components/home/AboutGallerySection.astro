@@ -1,0 +1,87 @@
+<div class="long-night">
+  <section class="about section wrap" id="about" aria-labelledby="about-title">
+    <div class="about-copy">
+      <p class="eyebrow cyan">BEHIND THE CITY LIGHTS</p>
+      <h2 id="about-title">Every bright city<br>has its <em>little troubles.</em></h2>
+      <p class="body-copy">Welcome to the world of A Watt of Trouble. A playful take on working life, wrapped in the familiar glow of Hong Kong.</p>
+      <p class="body-copy muted">Take a closer look at a city of bright lights, curious characters and places with stories of their own.</p>
+      <a class="text-link" href="#gallery">Take a look inside <span class="link-line"></span></a>
+    </div>
+    <figure class="about-image">
+      <div class="about-photo">
+        <img src="/images/gallery/office.webp" alt="Animal characters working and meeting in a Hong Kong office" loading="lazy">
+      </div>
+      <figcaption><span>A WORLD WITH CHARACTER</span><span>Gameplay preview</span></figcaption>
+    </figure>
+  </section>
+
+  <section class="world wrap" aria-label="Explore the atmosphere">
+    <article>
+      <span class="line-icon" aria-hidden="true">
+        <svg viewBox="0 0 40 40"><path d="M5 34h30M9 34V17h8v17m6 0V7h8v27M12 22h2m-2 6h2m12-15h2m-2 6h2m-2 6h2"></path></svg>
+      </span>
+      <h3>A city that glows</h3>
+      <p>Hong Kong nights, harbour lights and the unmistakable energy of the city.</p>
+    </article>
+    <article>
+      <span class="line-icon pink" aria-hidden="true">
+        <svg viewBox="0 0 40 40"><path d="M9 33V15h22v18M5 33h30M15 15V8h10v7M13 22h14m-14 6h14M18 8V4h4v4"></path></svg>
+      </span>
+      <h3>Life behind the lights</h3>
+      <p>Step away from the skyline and into a world of offices and unexpected company.</p>
+    </article>
+    <article>
+      <span class="line-icon amber" aria-hidden="true">
+        <svg viewBox="0 0 40 40"><path d="m23 4-15 20h12l-3 12 15-21H21l2-11Z"></path></svg>
+      </span>
+      <h3>A spark of trouble</h3>
+      <p>A familiar setting. A playful perspective. Get to know the world for yourself.</p>
+    </article>
+  </section>
+
+  <section class="gallery section" id="gallery" aria-labelledby="gallery-title">
+    <div class="wrap">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow cyan">A CLOSER LOOK</p>
+          <h2 id="gallery-title">Welcome to <em>our world.</em></h2>
+        </div>
+        <p>From the harbour to the office.<br>A few scenes to set the mood.</p>
+      </div>
+      <div class="gallery-stage" id="gallery-stage">
+        <button class="gallery-open" type="button" aria-label="Enlarge current artwork">
+          <span class="gallery-picture" id="gallery-picture"><img id="gallery-image" src="/images/gallery/workshop.webp" alt="Farm area gameplay screenshot" loading="lazy"></span>
+          <span class="enlarge">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"></path></svg>
+            View artwork
+          </span>
+        </button>
+      </div>
+      <div class="gallery-meta">
+        <div>
+          <p id="gallery-caption" aria-live="polite">Grow the farm that powers the city.</p>
+          <span id="gallery-kind">Farm area gameplay</span>
+        </div>
+        <div class="gallery-controls">
+          <button type="button" id="previous" aria-label="Previous artwork"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"></path></svg></button>
+          <span id="gallery-count">1 / 4</span>
+          <button type="button" id="next" aria-label="Next artwork"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 6 6 6-6 6"></path></svg></button>
+        </div>
+      </div>
+      <div class="thumbnails" role="group" aria-label="Choose artwork">
+        <button type="button" class="thumbnail selected" data-slide="0" aria-pressed="true"><span class="thumb-picture"><img src="/images/gallery/workshop.webp" alt="" loading="lazy"></span><span>Farm area</span></button>
+        <button type="button" class="thumbnail" data-slide="1" aria-pressed="false"><span class="thumb-picture"><img src="/images/gallery/fireflies.webp" alt="" loading="lazy"></span><span>Market</span></button>
+        <button type="button" class="thumbnail" data-slide="2" aria-pressed="false"><span class="thumb-picture"><img src="/images/gallery/office.webp" alt="" loading="lazy"></span><span>Office hub</span></button>
+        <button type="button" class="thumbnail" data-slide="3" aria-pressed="false"><span class="thumb-picture"><img src="/images/gallery/herbal.png" alt="" loading="lazy"></span><span>Our logo</span></button>
+      </div>
+    </div>
+  </section>
+
+  <div class="end"><button id="return" type="button">Back to the game</button></div>
+  <dialog id="lightbox" class="lightbox">
+    <button class="close-lightbox" type="button">Close <span aria-hidden="true">×</span></button>
+    <strong id="lightbox-label"></strong>
+    <div id="lightbox-picture" class="lightbox-picture"></div>
+    <p id="lightbox-caption"></p>
+  </dialog>
+</div>

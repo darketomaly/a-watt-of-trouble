@@ -1,1 +1,39 @@
-const m=document.querySelector(".menu-toggle"),n=document.querySelector("#nav");m.onclick=()=>{let on=n.classList.toggle("open");m.setAttribute("aria-expanded",String(on))};document.querySelectorAll('a[href^="#"]').forEach(a=>a.onclick=e=>{const key=a.getAttribute("href");const t=document.querySelector(key)||document.querySelector("watt-night-gallery")?.shadowRoot.querySelector(key);if(t){e.preventDefault();t.scrollIntoView();n.classList.remove("open");m.setAttribute("aria-expanded","false")}});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&n.classList.contains('open')){n.classList.remove('open');m.setAttribute('aria-expanded','false');m.focus()}});onscroll=()=>document.querySelector(".header").classList.toggle("scrolled",scrollY>30);
+const menuToggle = document.querySelector(".menu-toggle");
+const nav = document.querySelector("#nav");
+
+if (menuToggle && nav) {
+  menuToggle.onclick = () => {
+    const isOpen = nav.classList.toggle("open");
+    menuToggle.setAttribute("aria-expanded", String(isOpen));
+  };
+
+  document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+    anchor.onclick = (event) => {
+      const key = anchor.getAttribute("href");
+      const target = key ? document.querySelector(key) : null;
+      if (!target) {
+        return;
+      }
+
+      event.preventDefault();
+      target.scrollIntoView();
+      nav.classList.remove("open");
+      menuToggle.setAttribute("aria-expanded", "false");
+    };
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && nav.classList.contains("open")) {
+      nav.classList.remove("open");
+      menuToggle.setAttribute("aria-expanded", "false");
+      menuToggle.focus();
+    }
+  });
+}
+
+onscroll = () => {
+  const header = document.querySelector(".header");
+  if (header) {
+    header.classList.toggle("scrolled", scrollY > 30);
+  }
+};

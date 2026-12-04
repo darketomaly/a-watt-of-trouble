@@ -1,0 +1,30 @@
+.long-night {
+  background: linear-gradient(180deg, #080e20, #0d1429 50%, #080e20);
+}
+
+.about-photo img {
+  position: static;
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.about-image {
+  transform: none;
+}
+
+.end {
+  text-align: center;
+  padding: 0 0 60px;
+}
+
+.end button {
+  padding: 14px 24px;
+  border-radius: 6px;
+  background: var(--cyan);
+  color: #08212d;
+}
+
+#lightbox .close-lightbox {
+  margin-left: auto;
+}
