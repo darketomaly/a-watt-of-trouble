@@ -37,7 +37,13 @@
         // matchWebGLToCanvasSize: false, // Uncomment this to separately control WebGL canvas render size and DOM element size.
         // devicePixelRatio: 1, // Uncomment this to override low DPI rendering on high DPI displays.
       }).then((unityInstance) => {
+        if (window.parent && window.parent !== window) {
+          window.parent.postMessage({ type: "awot-game-ready" }, window.location.origin);
+        }
       }).catch((message) => {
+        if (window.parent && window.parent !== window) {
+          window.parent.postMessage({ type: "awot-game-error", error: message }, window.location.origin);
+        }
         alert(message);
       });
     </script>

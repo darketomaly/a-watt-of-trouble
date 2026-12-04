@@ -9,26 +9,20 @@ const gameBackButton = document.querySelector("[data-game-back]");
 const header = document.querySelector(".header");
 const root = document.documentElement;
 let hasLoadedGameFrame = false;
-const gameIframeSource = "about:blank";
-const gameLoadingDurationMs = 5000;
+let hasGameFrameReportedReady = false;
+const gameIframeSource = "/Game/index.html";
+const gameReadyMessageType = "awot-game-ready";
+const gameErrorMessageType = "awot-game-error";
 const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const gameTransitionMs = prefersReducedMotion ? 0 : 240;
 let isGameActive = false;
 let isGameTransitioning = false;
 let gameTransitionTimerId = null;
-let gameLoadingTimerId = null;
 
 const clearGameTransitionTimer = () => {
   if (gameTransitionTimerId !== null) {
     window.clearTimeout(gameTransitionTimerId);
     gameTransitionTimerId = null;
-  }
-};
-
-const clearGameLoadingTimer = () => {
-  if (gameLoadingTimerId !== null) {
-    window.clearTimeout(gameLoadingTimerId);
-    gameLoadingTimerId = null;
   }
 };
 
@@ -43,16 +37,16 @@ const startGameLoadingScreen = () => {
   if (!gameShell) {
     return;
   }
-  clearGameLoadingTimer();
-  gameShell.classList.remove("is-loading");
-  void gameShell.offsetWidth;
   gameShell.classList.add("is-loading");
   gameShell.setAttribute("aria-busy", "true");
-  gameLoadingTimerId = window.setTimeout(() => {
-    gameShell.classList.remove("is-loading");
-    gameShell.setAttribute("aria-busy", "false");
-    gameLoadingTimerId = null;
-  }, gameLoadingDurationMs);
+};
+
+const stopGameLoadingScreen = () => {
+  if (!gameShell) {
+    return;
+  }
+  gameShell.classList.remove("is-loading");
+  gameShell.setAttribute("aria-busy", "false");
 };
 
 if (menuToggle && nav) {
@@ -98,13 +92,18 @@ const showGame = () => {
   isGameTransitioning = true;
   clearGameTransitionTimer();
   if (!hasLoadedGameFrame) {
+    hasGameFrameReportedReady = false;
+    startGameLoadingScreen();
     gameFrame.setAttribute("src", gameIframeSource);
     hasLoadedGameFrame = true;
+  } else if (hasGameFrameReportedReady) {
+    stopGameLoadingScreen();
+  } else {
+    startGameLoadingScreen();
   }
 
   body.classList.add("game-transitioning");
   siteContent.removeAttribute("hidden");
-  startGameLoadingScreen();
   gameShell.removeAttribute("hidden");
   gameShell.setAttribute("aria-hidden", "false");
   if (gameBackButton) {
@@ -135,9 +134,7 @@ const hideGame = () => {
 
   isGameTransitioning = true;
   clearGameTransitionTimer();
-  clearGameLoadingTimer();
-  gameShell.classList.remove("is-loading");
-  gameShell.setAttribute("aria-busy", "false");
+  stopGameLoadingScreen();
   body.classList.add("game-transitioning");
   siteContent.removeAttribute("hidden");
   body.classList.remove("game-active");
@@ -161,6 +158,28 @@ playNowButtons.forEach((button) => {
 if (gameBackButton) {
   gameBackButton.addEventListener("click", hideGame);
 }
+
+window.addEventListener("message", (event) => {
+  if (!gameFrame || event.origin !== window.location.origin || event.source !== gameFrame.contentWindow) {
+    return;
+  }
+
+  const eventData = event.data;
+  if (!eventData || typeof eventData !== "object" || !("type" in eventData)) {
+    return;
+  }
+
+  if (eventData.type === gameReadyMessageType) {
+    hasGameFrameReportedReady = true;
+    stopGameLoadingScreen();
+    return;
+  }
+
+  if (eventData.type === gameErrorMessageType) {
+    console.error("Game iframe reported a loading error.", eventData.error || "Unknown error");
+    stopGameLoadingScreen();
+  }
+});
 
 const updateHeaderScrolledState = () => {
   if (!header) {

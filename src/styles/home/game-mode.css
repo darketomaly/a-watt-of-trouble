@@ -149,10 +149,9 @@ body.game-active .game-shell {
 
 .game-loader-progress-fill {
   display: block;
-  width: 100%;
+  width: 40%;
   height: 100%;
-  transform-origin: left center;
-  transform: scaleX(0);
+  transform: translateX(-120%);
   background: linear-gradient(90deg, #73e3e7, #9af4f5 50%, #ed9cda);
   box-shadow: 0 0 22px #73e3e74a;
 }
@@ -174,12 +173,15 @@ body.game-active .game-shell {
 }
 
 .game-shell.is-loading .game-loader-progress-fill {
-  animation: game-loader-progress 5s linear forwards;
+  animation: game-loader-progress 1.35s ease-in-out infinite;
 }
 
 @keyframes game-loader-progress {
-  to {
-    transform: scaleX(1);
+  0% {
+    transform: translateX(-120%);
+  }
+  100% {
+    transform: translateX(260%);
   }
 }
 
@@ -193,7 +195,8 @@ body.game-active .game-shell {
 
   .game-shell.is-loading .game-loader-progress-fill {
     animation: none;
-    transform: scaleX(1);
+    width: 100%;
+    transform: translateX(0);
   }
 }
 
