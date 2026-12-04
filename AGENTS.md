@@ -15,9 +15,9 @@
 | Home route (`/`) shell | Document metadata, global page structure, skip link, fixed header mount | `src/pages/index.astro` | Imported stylesheet chain: `src/styles/base.css`, `src/styles/home/connect-and-header.css`, `src/styles/home/mobile-fixes.css`, `src/styles/home/hero-logo-gallery.css`, `src/styles/home/harbour-fade.css`, `src/styles/home/hero-content-layout.css` |
 | Header and navigation | Back-to-top brand link, section nav (`#about`, `#gallery`, `#follow`), mobile menu toggle | `src/pages/index.astro` | `src/styles/base.css` + `src/styles/home/connect-and-header.css` + `src/styles/home/mobile-fixes.css` |
 | Hero section | Hero art/shade, title/logo, tagline, CTA buttons (`/play/`, `#about`) | `src/pages/index.astro` | `src/styles/base.css` + `src/styles/home/mobile-fixes.css` + `src/styles/home/hero-logo-gallery.css` + `src/styles/home/harbour-fade.css` + `src/styles/home/hero-content-layout.css` |
-| Injected content app (`watt-night-gallery`) | Renders about/world/gallery/connect/closing/footer and platform links inside shadow DOM | Inline script in `src/pages/index.astro` that creates `watt-night-gallery` | Shadow-DOM `<style>` string embedded in that same inline script |
-| Gallery + lightbox behavior | Slide state, thumbnail selection, lightbox open/close, keyboard navigation | Inline script in `src/pages/index.astro` | Uses shadow-DOM styles embedded in same script |
-| Home UI behavior scripts | Mobile nav open/close, active nav sync, header scrolled state | Final inline `<script>` in `src/pages/index.astro` | N/A |
+| Injected content app (`watt-night-gallery`) | Renders about/world/gallery/connect/closing/footer and platform links inside shadow DOM | `src/scripts/home/gallery-app.js` (injected by `src/pages/index.astro`) | Shadow-DOM `<style>` string embedded in `src/scripts/home/gallery-app.js` |
+| Gallery + lightbox behavior | Slide state, thumbnail selection, lightbox open/close, keyboard navigation | `src/scripts/home/gallery-app.js` (injected by `src/pages/index.astro`) | Uses shadow-DOM styles embedded in `src/scripts/home/gallery-app.js` |
+| Home UI behavior scripts | Mobile nav open/close, active nav sync, header scrolled state | `src/scripts/home/navigation.js` (injected by `src/pages/index.astro`) | N/A |
 | Play route (`/play/`) | Full-screen game iframe host (`/Game/index.html`) | `src/pages/play.astro` | `src/styles/play.css` (imported by `src/pages/play.astro`) |
 
 ## Development
