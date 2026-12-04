@@ -13,11 +13,13 @@ let hasGameFrameReportedReady = false;
 const gameIframeSource = "/Game/index.html";
 const gameReadyMessageType = "awot-game-ready";
 const gameErrorMessageType = "awot-game-error";
+const gameFrameSizingPassDelaysMs = [0, 120, 450, 1100, 2200];
 const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const gameTransitionMs = prefersReducedMotion ? 0 : 240;
 let isGameActive = false;
 let isGameTransitioning = false;
 let gameTransitionTimerId = null;
+let gameFrameSizingTimerIds = [];
 
 const clearGameTransitionTimer = () => {
   if (gameTransitionTimerId !== null) {
@@ -31,6 +33,73 @@ const syncHeaderOffset = () => {
     return;
   }
   root.style.setProperty("--header-offset", `${header.offsetHeight}px`);
+};
+
+const clearGameFrameSizingTimers = () => {
+  gameFrameSizingTimerIds.forEach((timerId) => {
+    window.clearTimeout(timerId);
+  });
+  gameFrameSizingTimerIds = [];
+};
+
+const enforceGameFrameSizing = () => {
+  if (!gameFrame) {
+    return;
+  }
+
+  let frameDocument = null;
+  try {
+    frameDocument = gameFrame.contentDocument;
+  } catch {
+    return;
+  }
+
+  if (!frameDocument) {
+    return;
+  }
+
+  const frameHtml = frameDocument.documentElement;
+  const frameBody = frameDocument.body;
+  const gameCanvas = frameDocument.getElementById("unity-canvas");
+
+  if (frameHtml) {
+    frameHtml.style.setProperty("width", "100%", "important");
+    frameHtml.style.setProperty("height", "100%", "important");
+    frameHtml.style.setProperty("overflow", "hidden", "important");
+    frameHtml.style.setProperty("background", "#231F20", "important");
+  }
+
+  if (frameBody) {
+    frameBody.style.setProperty("width", "100%", "important");
+    frameBody.style.setProperty("height", "100%", "important");
+    frameBody.style.setProperty("margin", "0", "important");
+    frameBody.style.setProperty("padding", "0", "important");
+    frameBody.style.setProperty("overflow", "hidden", "important");
+    frameBody.style.setProperty("background", "#231F20", "important");
+    frameBody.style.setProperty("text-align", "left", "important");
+  }
+
+  if (gameCanvas) {
+    gameCanvas.style.setProperty("display", "block", "important");
+    gameCanvas.style.setProperty("width", "100%", "important");
+    gameCanvas.style.setProperty("height", "100%", "important");
+    gameCanvas.style.setProperty("max-width", "none", "important");
+    gameCanvas.style.setProperty("max-height", "none", "important");
+    gameCanvas.style.setProperty("position", "static", "important");
+    gameCanvas.style.setProperty("left", "auto", "important");
+    gameCanvas.style.setProperty("top", "auto", "important");
+    gameCanvas.style.setProperty("background", "#231F20", "important");
+  }
+};
+
+const scheduleGameFrameSizingPasses = () => {
+  clearGameFrameSizingTimers();
+  gameFrameSizingPassDelaysMs.forEach((delay) => {
+    const timerId = window.setTimeout(() => {
+      enforceGameFrameSizing();
+    }, delay);
+    gameFrameSizingTimerIds.push(timerId);
+  });
 };
 
 const startGameLoadingScreen = () => {
@@ -48,6 +117,12 @@ const stopGameLoadingScreen = () => {
   gameShell.classList.remove("is-loading");
   gameShell.setAttribute("aria-busy", "false");
 };
+
+if (gameFrame) {
+  gameFrame.addEventListener("load", () => {
+    scheduleGameFrameSizingPasses();
+  });
+}
 
 if (menuToggle && nav) {
   menuToggle.onclick = () => {
@@ -98,8 +173,10 @@ const showGame = () => {
     hasLoadedGameFrame = true;
   } else if (hasGameFrameReportedReady) {
     stopGameLoadingScreen();
+    scheduleGameFrameSizingPasses();
   } else {
     startGameLoadingScreen();
+    scheduleGameFrameSizingPasses();
   }
 
   body.classList.add("game-transitioning");
@@ -134,6 +211,7 @@ const hideGame = () => {
 
   isGameTransitioning = true;
   clearGameTransitionTimer();
+  clearGameFrameSizingTimers();
   stopGameLoadingScreen();
   body.classList.add("game-transitioning");
   siteContent.removeAttribute("hidden");
@@ -193,6 +271,11 @@ if (siteContent) {
   siteContent.addEventListener("scroll", updateHeaderScrolledState, { passive: true });
 }
 window.addEventListener("scroll", updateHeaderScrolledState, { passive: true });
-window.addEventListener("resize", syncHeaderOffset, { passive: true });
+window.addEventListener("resize", () => {
+  syncHeaderOffset();
+  if (isGameActive || isGameTransitioning) {
+    scheduleGameFrameSizingPasses();
+  }
+}, { passive: true });
 syncHeaderOffset();
 updateHeaderScrolledState();
