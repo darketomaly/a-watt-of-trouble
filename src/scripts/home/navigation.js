@@ -6,6 +6,7 @@ const gameShell = document.querySelector("[data-game-shell]");
 const gameFrame = document.querySelector("[data-game-frame]");
 const playNowButtons = document.querySelectorAll("[data-play-now]");
 const gameBackButton = document.querySelector("[data-game-back]");
+const header = document.querySelector(".header");
 let hasLoadedGameFrame = false;
 const gameIframeSource = "about:blank";
 const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -26,22 +27,27 @@ if (menuToggle && nav) {
     const isOpen = nav.classList.toggle("open");
     menuToggle.setAttribute("aria-expanded", String(isOpen));
   };
+}
 
-  document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
-    anchor.onclick = (event) => {
-      const key = anchor.getAttribute("href");
-      const target = key ? document.querySelector(key) : null;
-      if (!target) {
-        return;
-      }
+document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+  anchor.onclick = (event) => {
+    const key = anchor.getAttribute("href");
+    const targetId = key ? key.slice(1) : "";
+    const target = targetId ? document.getElementById(targetId) : null;
+    if (!target) {
+      return;
+    }
 
-      event.preventDefault();
-      target.scrollIntoView();
+    event.preventDefault();
+    target.scrollIntoView();
+    if (nav && menuToggle) {
       nav.classList.remove("open");
       menuToggle.setAttribute("aria-expanded", "false");
-    };
-  });
+    }
+  };
+});
 
+if (menuToggle && nav) {
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape" && nav.classList.contains("open")) {
       nav.classList.remove("open");
@@ -70,7 +76,11 @@ const showGame = () => {
   if (gameBackButton) {
     gameBackButton.removeAttribute("hidden");
   }
-  window.scrollTo(0, 0);
+  if (siteContent) {
+    siteContent.scrollTop = 0;
+  } else {
+    window.scrollTo(0, 0);
+  }
 
   window.requestAnimationFrame(() => {
     body.classList.add("game-active");
@@ -115,9 +125,16 @@ if (gameBackButton) {
   gameBackButton.addEventListener("click", hideGame);
 }
 
-onscroll = () => {
-  const header = document.querySelector(".header");
-  if (header) {
-    header.classList.toggle("scrolled", scrollY > 30);
+const updateHeaderScrolledState = () => {
+  if (!header) {
+    return;
   }
+  const yOffset = siteContent ? siteContent.scrollTop : window.scrollY;
+  header.classList.toggle("scrolled", yOffset > 30);
 };
+
+if (siteContent) {
+  siteContent.addEventListener("scroll", updateHeaderScrolledState, { passive: true });
+}
+window.addEventListener("scroll", updateHeaderScrolledState, { passive: true });
+updateHeaderScrolledState();

@@ -1,0 +1,30 @@
+body {
+  cursor: url('/32_default.png') 6 2, auto;
+  cursor: url('/32_default.png') 6.5 2.5, auto;
+  cursor: -webkit-image-set(url('/32_default.png') 1x, url('/64_default.png') 2x) 6.5 2.5,
+          image-set(url('/32_default.png') 1x, url('/64_default.png') 2x) 6.5 2.5,
+          url('/32_default.png') 6.5 2.5,
+          auto;
+}
+
+a,
+button,
+[role="button"] {
+  cursor: url('/32_hover.png') 6 2, pointer;
+  cursor: url('/32_hover.png') 6.5 2.5, pointer;
+  cursor: -webkit-image-set(url('/32_hover.png') 1x, url('/64_hover.png') 2x) 6.5 2.5,
+          image-set(url('/32_hover.png') 1x, url('/64_hover.png') 2x) 6.5 2.5,
+          url('/32_hover.png') 6.5 2.5,
+          pointer;
+}
+
+a:active,
+button:active,
+[role="button"]:active {
+  cursor: url('/32_select.png') 6 2, pointer;
+  cursor: url('/32_select.png') 6.5 2.5, pointer;
+  cursor: -webkit-image-set(url('/32_select.png') 1x, url('/64_select.png') 2x) 6.5 2.5,
+          image-set(url('/32_select.png') 1x, url('/64_select.png') 2x) 6.5 2.5,
+          url('/32_select.png') 6.5 2.5,
+          pointer;
+}

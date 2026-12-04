@@ -12,14 +12,15 @@
 
 | Feature | Responsibility | Main file(s) | Style location |
 |---|---|---|---|
-| Home route (`/`) shell | Document metadata, page assembly, skip link, script injection, in-page game shell mount | `src/pages/index.astro` | Imported stylesheet chain: `src/styles/base.css`, `src/styles/home/connect-and-header.css`, `src/styles/home/mobile-fixes.css`, `src/styles/home/hero-logo-gallery.css`, `src/styles/home/harbour-fade.css`, `src/styles/home/hero-content-layout.css`, `src/styles/home/game-mode.css` |
+| Home route (`/`) shell | Document metadata, page assembly, skip link, script injection, fixed under-header content scroller, in-page game shell mount | `src/pages/index.astro` | Imported stylesheet chain: `src/styles/base.css`, `src/styles/home/cursor.css`, `src/styles/home/connect-and-header.css`, `src/styles/home/mobile-fixes.css`, `src/styles/home/hero-logo-gallery.css`, `src/styles/home/harbour-fade.css`, `src/styles/home/hero-content-layout.css`, `src/styles/home/game-mode.css` |
+| Cursor interactions | Custom default/hover/pressed cursor icons across interactive controls | `src/styles/home/cursor.css`, `public/32_default.png`, `public/32_hover.png`, `public/32_select.png`, `public/64_default.png`, `public/64_hover.png`, `public/64_select.png` | `src/styles/home/cursor.css` |
 | Header and navigation | Back-to-top brand link, game back button mount, mobile menu toggle mount, game mode state toggles | `src/components/home/Header.astro`, `src/scripts/home/navigation.js`, `src/pages/index.astro` | `src/styles/base.css` + `src/styles/home/connect-and-header.css` + `src/styles/home/mobile-fixes.css` + `src/styles/home/game-mode.css` |
 | Hero section | Hero art/shade, title/logo, tagline, CTA buttons (`Play Now` game mode, `#about`) | `src/components/home/HeroSection.astro`, `src/pages/index.astro` | `src/styles/base.css` + `src/styles/home/mobile-fixes.css` + `src/styles/home/hero-logo-gallery.css` + `src/styles/home/harbour-fade.css` + `src/styles/home/hero-content-layout.css` |
 | Connect section | Contact email and social platform links (`#follow`) | `src/components/home/ConnectSection.astro`, `src/pages/index.astro` | `src/styles/home/connect-and-header.css` + `src/styles/home/mobile-fixes.css` |
 | Closing CTA section | Final “Ready to stir up a little trouble?” block and Play button | `src/components/home/ClosingSection.astro`, `src/pages/index.astro` | `src/styles/base.css` + `src/styles/home/connect-and-header.css` |
 | Injected content app (`watt-night-gallery`) | Mounts the shadow-DOM gallery host and resolves in-script `watt-asset:` image sources | `src/scripts/home/gallery-app.js` (injected by `src/pages/index.astro`) | Shadow-DOM `<style>` string embedded in `src/scripts/home/gallery-app.js` |
 | Gallery + lightbox behavior | Slide state, thumbnail selection, lightbox open/close, keyboard navigation | `src/scripts/home/gallery-app.js` (injected by `src/pages/index.astro`) | Uses shadow-DOM styles embedded in `src/scripts/home/gallery-app.js` |
-| Home UI behavior scripts | Mobile nav open/close, active nav sync, header scrolled state, in-page game iframe toggle/lazy-load | `src/scripts/home/navigation.js` (injected by `src/pages/index.astro`) | `src/styles/home/game-mode.css` |
+| Home UI behavior scripts | Mobile nav open/close, hash-link scrolling, header scrolled state from content scroller, in-page game iframe toggle/lazy-load | `src/scripts/home/navigation.js` (injected by `src/pages/index.astro`) | `src/styles/home/game-mode.css` |
 
 ## Development
 

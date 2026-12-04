@@ -1,3 +1,7 @@
+body {
+  overflow: hidden;
+}
+
 body.game-active,
 body.game-transitioning {
   overflow: hidden;
@@ -13,6 +17,11 @@ body.game-transitioning .header-back {
 }
 
 [data-site-content] {
+  position: fixed;
+  inset: 84px 0 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-gutter: stable;
   opacity: 1;
   visibility: visible;
   pointer-events: auto;
@@ -68,6 +77,10 @@ body.game-active .game-shell {
 }
 
 @media (max-width: 760px) {
+  [data-site-content] {
+    inset: 70px 0 0;
+  }
+
   .game-shell {
     inset: 70px 0 0;
   }
