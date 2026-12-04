@@ -36,6 +36,13 @@
   display: block;
   object-fit: contain !important;
   object-position: center center !important;
+  opacity: 1;
+  transition: opacity 180ms ease;
+  will-change: opacity;
+}
+
+.gallery-picture > img.is-fading {
+  opacity: 0;
 }
 
 .gallery-stage,

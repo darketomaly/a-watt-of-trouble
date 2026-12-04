@@ -70,6 +70,9 @@
 
     let current = 0;
     let touchX = null;
+    let fadeTimeout = null;
+    const fadeDurationMs = 140;
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     function renderLightbox() {
       const slide = slides[current];
@@ -85,8 +88,7 @@
       lightboxCaption.textContent = slide.caption;
     }
 
-    function setSlide(index) {
-      current = (index + slides.length) % slides.length;
+    function applySlide() {
       const slide = slides[current];
 
       picture.className = "gallery-picture " + slide.style;
@@ -105,6 +107,36 @@
       if (lightbox.open) {
         renderLightbox();
       }
+    }
+
+    function setSlide(index, options = {}) {
+      current = (index + slides.length) % slides.length;
+
+      const animate = options.animate !== false && !prefersReducedMotion;
+      if (!animate) {
+        if (fadeTimeout !== null) {
+          clearTimeout(fadeTimeout);
+          fadeTimeout = null;
+        }
+
+        galleryImage.classList.remove("is-fading");
+        applySlide();
+        return;
+      }
+
+      if (fadeTimeout !== null) {
+        clearTimeout(fadeTimeout);
+      }
+
+      galleryImage.classList.add("is-fading");
+      fadeTimeout = window.setTimeout(() => {
+        fadeTimeout = null;
+        applySlide();
+
+        requestAnimationFrame(() => {
+          galleryImage.classList.remove("is-fading");
+        });
+      }, fadeDurationMs);
     }
 
     thumbs.forEach((thumb) => {
@@ -192,7 +224,7 @@
       });
     }
 
-    setSlide(0);
+    setSlide(0, { animate: false });
   }
 
   if (document.readyState === "loading") {
