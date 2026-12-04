@@ -8,6 +8,18 @@ const playNowButtons = document.querySelectorAll("[data-play-now]");
 const gameBackButton = document.querySelector("[data-game-back]");
 let hasLoadedGameFrame = false;
 const gameIframeSource = "about:blank";
+const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const gameTransitionMs = prefersReducedMotion ? 0 : 240;
+let isGameActive = false;
+let isGameTransitioning = false;
+let gameTransitionTimerId = null;
+
+const clearGameTransitionTimer = () => {
+  if (gameTransitionTimerId !== null) {
+    window.clearTimeout(gameTransitionTimerId);
+    gameTransitionTimerId = null;
+  }
+};
 
 if (menuToggle && nav) {
   menuToggle.onclick = () => {
@@ -40,37 +52,59 @@ if (menuToggle && nav) {
 }
 
 const showGame = () => {
-  if (!siteContent || !gameShell || !gameFrame) {
+  if (!siteContent || !gameShell || !gameFrame || isGameActive || isGameTransitioning) {
     return;
   }
 
+  isGameTransitioning = true;
+  clearGameTransitionTimer();
   if (!hasLoadedGameFrame) {
     gameFrame.setAttribute("src", gameIframeSource);
     hasLoadedGameFrame = true;
   }
 
-  body.classList.add("game-active");
-  siteContent.setAttribute("hidden", "");
+  body.classList.add("game-transitioning");
+  siteContent.removeAttribute("hidden");
   gameShell.removeAttribute("hidden");
   gameShell.setAttribute("aria-hidden", "false");
   if (gameBackButton) {
     gameBackButton.removeAttribute("hidden");
   }
   window.scrollTo(0, 0);
+
+  window.requestAnimationFrame(() => {
+    body.classList.add("game-active");
+    gameTransitionTimerId = window.setTimeout(() => {
+      siteContent.setAttribute("hidden", "");
+      body.classList.remove("game-transitioning");
+      isGameActive = true;
+      isGameTransitioning = false;
+      gameTransitionTimerId = null;
+    }, gameTransitionMs);
+  });
 };
 
 const hideGame = () => {
-  if (!siteContent || !gameShell) {
+  if (!siteContent || !gameShell || !isGameActive || isGameTransitioning) {
     return;
   }
 
-  body.classList.remove("game-active");
+  isGameTransitioning = true;
+  clearGameTransitionTimer();
+  body.classList.add("game-transitioning");
   siteContent.removeAttribute("hidden");
-  gameShell.setAttribute("hidden", "");
-  gameShell.setAttribute("aria-hidden", "true");
-  if (gameBackButton) {
-    gameBackButton.setAttribute("hidden", "");
-  }
+  body.classList.remove("game-active");
+  gameTransitionTimerId = window.setTimeout(() => {
+    gameShell.setAttribute("hidden", "");
+    gameShell.setAttribute("aria-hidden", "true");
+    if (gameBackButton) {
+      gameBackButton.setAttribute("hidden", "");
+    }
+    body.classList.remove("game-transitioning");
+    isGameActive = false;
+    isGameTransitioning = false;
+    gameTransitionTimerId = null;
+  }, gameTransitionMs);
 };
 
 playNowButtons.forEach((button) => {

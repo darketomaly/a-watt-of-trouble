@@ -1,4 +1,5 @@
-body.game-active {
+body.game-active,
+body.game-transitioning {
   overflow: hidden;
 }
 
@@ -6,13 +7,27 @@ body.game-active {
   display: none;
 }
 
-body.game-active .header-back {
+body.game-active .header-back,
+body.game-transitioning .header-back {
   display: inline-flex;
 }
 
-body.game-active .skip,
-body.game-active [data-site-content] {
+[data-site-content] {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition: opacity 240ms ease, visibility 0s linear 0s;
+}
+
+body.game-active .skip {
   display: none;
+}
+
+body.game-active [data-site-content] {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 240ms ease, visibility 0s linear 240ms;
 }
 
 .game-shell {
@@ -20,6 +35,17 @@ body.game-active [data-site-content] {
   inset: 84px 0 0;
   z-index: 20;
   background: #000;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 240ms ease, visibility 0s linear 240ms;
+}
+
+body.game-active .game-shell {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition: opacity 240ms ease, visibility 0s linear 0s;
 }
 
 .game-shell[hidden] {
@@ -32,6 +58,13 @@ body.game-active [data-site-content] {
   height: 100%;
   border: 0;
   background: #000;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-site-content],
+  .game-shell {
+    transition: none;
+  }
 }
 
 @media (max-width: 760px) {
