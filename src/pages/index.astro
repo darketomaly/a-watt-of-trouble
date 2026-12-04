@@ -6,6 +6,7 @@ import "../styles/home/hero-logo-gallery.css";
 import "../styles/home/harbour-fade.css";
 import "../styles/home/hero-content-layout.css";
 import "../styles/home/gallery-static.css";
+import "../styles/home/game-mode.css";
 import galleryAppScriptUrl from "../scripts/home/gallery-app.js?url";
 import navigationScript from "../scripts/home/navigation.js?raw";
 import Header from "../components/home/Header.astro";
@@ -35,15 +36,26 @@ const faviconVersion = "20261204";
   
   <a class="skip" href="#about">Skip to content</a>
   <Header />
-  <main>
-    <HeroSection />
-    <AboutGallerySection />
+  <div data-site-content>
+    <main>
+      <HeroSection />
+      <AboutGallerySection />
 
-  </main>
-  <script type="module" src={galleryAppScriptUrl}></script>
-  <ConnectSection />
+    </main>
+    <script type="module" src={galleryAppScriptUrl}></script>
+    <ConnectSection />
 
-  <ClosingSection />
+    <ClosingSection />
+  </div>
+  <section class="game-shell" data-game-shell hidden aria-hidden="true">
+    <iframe
+      class="game-frame"
+      data-game-frame
+      title="A Watt of Trouble game"
+      loading="eager"
+      allowfullscreen
+    ></iframe>
+  </section>
   <script is:inline set:html={navigationScript}></script>
 </body>
 </html>

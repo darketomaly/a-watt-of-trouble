@@ -1,5 +1,13 @@
 const menuToggle = document.querySelector(".menu-toggle");
 const nav = document.querySelector("#nav");
+const body = document.body;
+const siteContent = document.querySelector("[data-site-content]");
+const gameShell = document.querySelector("[data-game-shell]");
+const gameFrame = document.querySelector("[data-game-frame]");
+const playNowButtons = document.querySelectorAll("[data-play-now]");
+const gameBackButton = document.querySelector("[data-game-back]");
+let hasLoadedGameFrame = false;
+const gameIframeSource = "about:blank";
 
 if (menuToggle && nav) {
   menuToggle.onclick = () => {
@@ -29,6 +37,48 @@ if (menuToggle && nav) {
       menuToggle.focus();
     }
   });
+}
+
+const showGame = () => {
+  if (!siteContent || !gameShell || !gameFrame) {
+    return;
+  }
+
+  if (!hasLoadedGameFrame) {
+    gameFrame.setAttribute("src", gameIframeSource);
+    hasLoadedGameFrame = true;
+  }
+
+  body.classList.add("game-active");
+  siteContent.setAttribute("hidden", "");
+  gameShell.removeAttribute("hidden");
+  gameShell.setAttribute("aria-hidden", "false");
+  if (gameBackButton) {
+    gameBackButton.removeAttribute("hidden");
+  }
+  window.scrollTo(0, 0);
+};
+
+const hideGame = () => {
+  if (!siteContent || !gameShell) {
+    return;
+  }
+
+  body.classList.remove("game-active");
+  siteContent.removeAttribute("hidden");
+  gameShell.setAttribute("hidden", "");
+  gameShell.setAttribute("aria-hidden", "true");
+  if (gameBackButton) {
+    gameBackButton.setAttribute("hidden", "");
+  }
+};
+
+playNowButtons.forEach((button) => {
+  button.addEventListener("click", showGame);
+});
+
+if (gameBackButton) {
+  gameBackButton.addEventListener("click", hideGame);
 }
 
 onscroll = () => {
