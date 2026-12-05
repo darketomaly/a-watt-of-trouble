@@ -25,6 +25,15 @@ There's nothing special about `src/components/`, but that's where we like to put
 
 Any static assets, like images, can be placed in the `public/` directory.
 
+## Unity WebGL deployment headers
+
+Production serves `dist` with `server.mjs`, which explicitly sets headers for Unity Brotli assets in `/Game/Build`:
+
+- `Content-Encoding: br` for all `*.br`
+- `Content-Type: application/javascript` for `*.js.br` (including `Game.framework.js.br`)
+- `Content-Type: application/wasm` for `*.wasm.br`
+- `Content-Type: application/octet-stream` for `*.data.br`
+
 ## 🧞 Commands
 
 All commands are run from the root of the project, from a terminal:
@@ -34,6 +43,7 @@ All commands are run from the root of the project, from a terminal:
 | `npm install`             | Installs dependencies                            |
 | `npm run dev`             | Starts local dev server at `localhost:4321`      |
 | `npm run build`           | Build your production site to `./dist/`          |
+| `npm start`               | Serve `./dist` with production header rules      |
 | `npm run preview`         | Preview your build locally, before deploying     |
 | `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
 | `npm run astro -- --help` | Get help using the Astro CLI                     |
