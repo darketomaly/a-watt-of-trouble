@@ -4,26 +4,9 @@
     <meta charset="utf-8">
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
     <title>Unity Web Player | A Watt of Trouble</title>
-    <style>
-      html, body {
-        width: 100%;
-        height: 100%;
-        margin: 0;
-        padding: 0;
-        overflow: hidden;
-        background: #231F20;
-      }
-
-      #unity-canvas {
-        display: block;
-        width: 100%;
-        height: 100%;
-        background: #231F20;
-      }
-    </style>
   </head>
-  <body>
-    <canvas id="unity-canvas" width=1920 height=1080 tabindex="-1"></canvas>
+  <body style="text-align: center; padding: 0; border: 0; margin: 0;">
+    <canvas id="unity-canvas" width=1920 height=1080 tabindex="-1" style="width: 1920px; height: 1080px; background: #231F20"></canvas>
     <script src="Build/Game.loader.js"></script>
     <script>
       if (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)) {
@@ -34,32 +17,29 @@
         document.getElementsByTagName('head')[0].appendChild(meta);
 
         var canvas = document.querySelector("#unity-canvas");
+        canvas.style.width = "100%";
+        canvas.style.height = "100%";
         canvas.style.position = "fixed";
+
+        document.body.style.textAlign = "left";
 
       }
 
       createUnityInstance(document.querySelector("#unity-canvas"), {
         arguments: [],
-        dataUrl: "Build/Game.data",
-        frameworkUrl: "Build/Game.framework.js",
-        codeUrl: "Build/Game.wasm",
+        dataUrl: "Build/Game.data.br",
+        frameworkUrl: "Build/Game.framework.js.br",
+        codeUrl: "Build/Game.wasm.br",
         streamingAssetsUrl: "StreamingAssets",
         companyName: "Darketomaly",
         productName: "A Watt of Trouble",
-        productVersion: "0.0.3",
+        productVersion: "0.0.4",
         // matchWebGLToCanvasSize: false, // Uncomment this to separately control WebGL canvas render size and DOM element size.
         // devicePixelRatio: 1, // Uncomment this to override low DPI rendering on high DPI displays.
       }).then((unityInstance) => {
-        if (window.parent && window.parent !== window) {
-          window.parent.postMessage({ type: "awot-game-ready" }, window.location.origin);
-        }
       }).catch((message) => {
-        if (window.parent && window.parent !== window) {
-          window.parent.postMessage({ type: "awot-game-error", error: message }, window.location.origin);
-        }
         alert(message);
       });
     </script>
-  <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"cab2b6ef1cec405cae2cdf86cfcd94d7","r":1,"spa":2}' crossorigin="anonymous"></script>
-</body>
+  </body>
 </html>
