@@ -73,6 +73,7 @@
     let fadeTimeout = null;
     const fadeDurationMs = 140;
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const smoothScrollBehavior = prefersReducedMotion ? "auto" : "smooth";
 
     function renderLightbox() {
       const slide = slides[current];
@@ -220,7 +221,13 @@
 
     if (returnButton) {
       returnButton.addEventListener("click", () => {
-        window.scrollTo({ top: 0 });
+        const primaryPlayNowButton = document.querySelector("[data-play-now]");
+        if (primaryPlayNowButton) {
+          primaryPlayNowButton.scrollIntoView({ behavior: smoothScrollBehavior, block: "start" });
+          return;
+        }
+
+        window.scrollTo({ top: 0, behavior: smoothScrollBehavior });
       });
     }
 

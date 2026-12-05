@@ -20,6 +20,7 @@ const gameFrameLoadErrorMessage = "We couldn't open the game frame. Please refre
 const defaultGameLoadErrorMessage = "The game couldn't finish loading. Please refresh the page and try again.";
 const gameFrameSizingPassDelaysMs = [0, 120, 450, 1100, 2200];
 const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const smoothScrollBehavior = prefersReducedMotion ? "auto" : "smooth";
 const gameTransitionMs = prefersReducedMotion ? 0 : 240;
 let isGameActive = false;
 let isGameTransitioning = false;
@@ -190,7 +191,7 @@ document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
     }
 
     event.preventDefault();
-    target.scrollIntoView();
+    target.scrollIntoView({ behavior: smoothScrollBehavior, block: "start" });
     if (nav && menuToggle) {
       nav.classList.remove("open");
       menuToggle.setAttribute("aria-expanded", "false");
