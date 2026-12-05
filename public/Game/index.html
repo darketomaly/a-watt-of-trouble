@@ -4,11 +4,92 @@
     <meta charset="utf-8">
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
     <title>Unity Web Player | A Watt of Trouble</title>
+    <style>
+      #unity-error {
+        position: fixed;
+        left: 50%;
+        bottom: clamp(20px, 4vw, 36px);
+        z-index: 20;
+        width: min(680px, calc(100% - 32px));
+        transform: translateX(-50%);
+        margin: 0;
+        padding: 11px 14px;
+        border: 1px solid #ca5f9e;
+        border-radius: 12px;
+        background: #2a0f1fdb;
+        color: #ffd5ea;
+        text-align: center;
+        font: 500 14px/1.4 Arial, sans-serif;
+        box-shadow: 0 12px 26px #060b17aa;
+      }
+
+      #unity-error[hidden] {
+        display: none;
+      }
+    </style>
   </head>
   <body style="text-align: center; padding: 0; border: 0; margin: 0;">
     <canvas id="unity-canvas" width=1920 height=1080 tabindex="-1" style="width: 1920px; height: 1080px; background: #231F20"></canvas>
+    <p id="unity-error" hidden role="alert"></p>
     <script src="Build/Game.loader.js"></script>
     <script>
+      var gameReadyMessageType = "awot-game-ready";
+      var gameErrorMessageType = "awot-game-error";
+      var hasReportedGameError = false;
+
+      function showStartupError(errorMessage) {
+        var errorElement = document.getElementById("unity-error");
+        if (!errorElement) {
+          return;
+        }
+
+        errorElement.textContent = errorMessage;
+        errorElement.removeAttribute("hidden");
+      }
+
+      function normalizeErrorMessage(value) {
+        if (typeof value === "string" && value.trim()) {
+          return value.trim();
+        }
+
+        if (value && typeof value === "object") {
+          if (typeof value.message === "string" && value.message.trim()) {
+            return value.message.trim();
+          }
+
+          if (typeof value.toString === "function") {
+            var objectString = value.toString();
+            if (typeof objectString === "string" && objectString.trim() && objectString !== "[object Object]") {
+              return objectString.trim();
+            }
+          }
+        }
+
+        return "The game couldn't finish loading. Please refresh the page and try again.";
+      }
+
+      function reportToHost(messageType, payload) {
+        if (!window.parent || window.parent === window) {
+          return;
+        }
+
+        var messagePayload = payload || {};
+        window.parent.postMessage(
+          Object.assign({ type: messageType }, messagePayload),
+          window.location.origin
+        );
+      }
+
+      function reportLoadError(rawError) {
+        var normalizedErrorMessage = normalizeErrorMessage(rawError);
+        if (!hasReportedGameError) {
+          reportToHost(gameErrorMessageType, { error: normalizedErrorMessage });
+          hasReportedGameError = true;
+        }
+        showStartupError(normalizedErrorMessage);
+        console.error("Unity iframe startup error:", normalizedErrorMessage);
+      }
+
       if (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)) {
         // Mobile device style: fill the whole browser client area with the game canvas:
         var meta = document.createElement('meta');
@@ -37,8 +118,9 @@
         // matchWebGLToCanvasSize: false, // Uncomment this to separately control WebGL canvas render size and DOM element size.
         // devicePixelRatio: 1, // Uncomment this to override low DPI rendering on high DPI displays.
       }).then((unityInstance) => {
+        reportToHost(gameReadyMessageType);
       }).catch((message) => {
-        alert(message);
+        reportLoadError(message);
       });
     </script>
   </body>

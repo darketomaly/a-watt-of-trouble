@@ -156,6 +156,29 @@ body.game-active .game-shell {
   box-shadow: 0 0 22px #73e3e74a;
 }
 
+.game-shell-message {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(20px, 4vw, 36px);
+  z-index: 4;
+  width: min(680px, calc(100% - 32px));
+  transform: translateX(-50%);
+  margin: 0;
+  padding: 11px 14px;
+  border: 1px solid #ca5f9e;
+  border-radius: 12px;
+  background: #2a0f1fdb;
+  color: #ffd5ea;
+  text-align: center;
+  font-size: 0.9rem;
+  line-height: 1.4;
+  box-shadow: 0 12px 26px #060b17aa;
+}
+
+.game-shell-message[hidden] {
+  display: none;
+}
+
 .game-shell.is-loading .game-loader {
   opacity: 1;
   visibility: visible;

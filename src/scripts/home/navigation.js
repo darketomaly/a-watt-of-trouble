@@ -4,6 +4,7 @@ const body = document.body;
 const siteContent = document.querySelector("[data-site-content]");
 const gameShell = document.querySelector("[data-game-shell]");
 const gameFrame = document.querySelector("[data-game-frame]");
+const gameShellMessage = document.querySelector("[data-game-shell-message]");
 const playNowButtons = document.querySelectorAll("[data-play-now]");
 const gameBackButton = document.querySelector("[data-game-back]");
 const header = document.querySelector(".header");
@@ -13,12 +14,17 @@ let hasGameFrameReportedReady = false;
 const gameIframeSource = "/Game/index.html";
 const gameReadyMessageType = "awot-game-ready";
 const gameErrorMessageType = "awot-game-error";
+const gameLoadTimeoutMs = 45000;
+const gameLoadTimeoutMessage = "The game is taking longer than expected. If this keeps happening, refresh the page.";
+const gameFrameLoadErrorMessage = "We couldn't open the game frame. Please refresh the page and try again.";
+const defaultGameLoadErrorMessage = "The game couldn't finish loading. Please refresh the page and try again.";
 const gameFrameSizingPassDelaysMs = [0, 120, 450, 1100, 2200];
 const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const gameTransitionMs = prefersReducedMotion ? 0 : 240;
 let isGameActive = false;
 let isGameTransitioning = false;
 let gameTransitionTimerId = null;
+let gameLoadTimeoutTimerId = null;
 let gameFrameSizingTimerIds = [];
 
 const clearGameTransitionTimer = () => {
@@ -26,6 +32,42 @@ const clearGameTransitionTimer = () => {
     window.clearTimeout(gameTransitionTimerId);
     gameTransitionTimerId = null;
   }
+};
+
+const clearGameLoadTimeoutTimer = () => {
+  if (gameLoadTimeoutTimerId !== null) {
+    window.clearTimeout(gameLoadTimeoutTimerId);
+    gameLoadTimeoutTimerId = null;
+  }
+};
+
+const setGameShellMessage = (message) => {
+  if (!gameShellMessage) {
+    return;
+  }
+
+  if (!message) {
+    gameShellMessage.textContent = "";
+    gameShellMessage.setAttribute("hidden", "");
+    return;
+  }
+
+  gameShellMessage.textContent = message;
+  gameShellMessage.removeAttribute("hidden");
+};
+
+const beginGameLoadTimeout = () => {
+  clearGameLoadTimeoutTimer();
+  gameLoadTimeoutTimerId = window.setTimeout(() => {
+    if (hasGameFrameReportedReady) {
+      return;
+    }
+
+    console.error("Game load timed out while waiting for ready event.");
+    stopGameLoadingScreen();
+    setGameShellMessage(gameLoadTimeoutMessage);
+    gameLoadTimeoutTimerId = null;
+  }, gameLoadTimeoutMs);
 };
 
 const syncHeaderOffset = () => {
@@ -122,6 +164,13 @@ if (gameFrame) {
   gameFrame.addEventListener("load", () => {
     scheduleGameFrameSizingPasses();
   });
+
+  gameFrame.addEventListener("error", () => {
+    clearGameLoadTimeoutTimer();
+    stopGameLoadingScreen();
+    setGameShellMessage(gameFrameLoadErrorMessage);
+    console.error("Game iframe failed to load.");
+  });
 }
 
 if (menuToggle && nav) {
@@ -166,9 +215,12 @@ const showGame = () => {
 
   isGameTransitioning = true;
   clearGameTransitionTimer();
+  clearGameLoadTimeoutTimer();
+  setGameShellMessage("");
   if (!hasLoadedGameFrame) {
     hasGameFrameReportedReady = false;
     startGameLoadingScreen();
+    beginGameLoadTimeout();
     gameFrame.setAttribute("src", gameIframeSource);
     hasLoadedGameFrame = true;
   } else if (hasGameFrameReportedReady) {
@@ -176,6 +228,7 @@ const showGame = () => {
     scheduleGameFrameSizingPasses();
   } else {
     startGameLoadingScreen();
+    beginGameLoadTimeout();
     scheduleGameFrameSizingPasses();
   }
 
@@ -211,8 +264,10 @@ const hideGame = () => {
 
   isGameTransitioning = true;
   clearGameTransitionTimer();
+  clearGameLoadTimeoutTimer();
   clearGameFrameSizingTimers();
   stopGameLoadingScreen();
+  setGameShellMessage("");
   body.classList.add("game-transitioning");
   siteContent.removeAttribute("hidden");
   body.classList.remove("game-active");
@@ -249,13 +304,20 @@ window.addEventListener("message", (event) => {
 
   if (eventData.type === gameReadyMessageType) {
     hasGameFrameReportedReady = true;
+    clearGameLoadTimeoutTimer();
+    setGameShellMessage("");
     stopGameLoadingScreen();
     return;
   }
 
   if (eventData.type === gameErrorMessageType) {
-    console.error("Game iframe reported a loading error.", eventData.error || "Unknown error");
+    const errorMessage = typeof eventData.error === "string" && eventData.error.trim()
+      ? eventData.error.trim()
+      : defaultGameLoadErrorMessage;
+    console.error("Game iframe reported a loading error.", errorMessage);
+    clearGameLoadTimeoutTimer();
     stopGameLoadingScreen();
+    setGameShellMessage(errorMessage);
   }
 });
 
